@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2627サーバールール配布</title>
+
+<style>
+body {
+    font-family: sans-serif;
+    text-align: center;
+    margin-top: 100px;
+}
+
+button {
+    font-size: 20px;
+    padding: 15px 30px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h2>2627サーバールールをダウンロード</h2>
+<h3>更新日時: 2026年12月5日 11時03分</h3>
+
+<button id="downloadBtn">ダウンロード</button>
+
+<script>
+document.getElementById("downloadBtn").addEventListener("click", async () => {
+    try {
+        const response = await fetch("./2627meisyukai.txt");
+
+        if (!response.ok) {
+            throw new Error("ファイルが見つかりません");
+        }
+
+        const blob = await response.blob();
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "2627meisyukai.txt";
+
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+
+        URL.revokeObjectURL(url);
+
+    } catch (error) {
+        alert("ダウンロードに失敗しました。\n製作者にゲーム内で連絡してください。");
+        console.error(error);
+    }
+});
+</script>
+
+<p>製作者: ゼムクリップ</p>
+
+</body>
+</html>
